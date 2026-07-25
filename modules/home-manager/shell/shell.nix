@@ -15,6 +15,7 @@
     grc
     fzf
     devenv
+    ripgrep
     # (devenv.overrideAttrs (prev: rec {
     #   version = "2.0.4";
     #   src = pkgs.fetchFromGitHub {
