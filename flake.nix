@@ -95,6 +95,7 @@
           # Dell XPS 15-9520 hardware support
           nixos-hardware.nixosModules.dell-xps-15-9520
           inputs.stylix.nixosModules.stylix
+          ./hosts/h3xlptp/overlays.nix
           ./lib/shared/nix-settings.nix
           ./hosts/h3xlptp/configuration.nix
           ./hosts/h3xlptp/hardware.nix
@@ -152,7 +153,7 @@
                 ./modules/home-manager/shell/zsh.nix
 
                 ./modules/home-manager/apps/browsers.nix
-                ./modules/home-manager/apps/headlamp.nix
+                #./modules/home-manager/apps/headlamp.nix
                 ./modules/home-manager/apps/misc.nix
                 ./modules/home-manager/apps/terminal.nix
                 ./modules/home-manager/apps/obsidian.nix
