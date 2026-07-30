@@ -19,6 +19,7 @@
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
+    nix-homebrew.inputs.brew-src.url = "github:Homebrew/brew/6.0.13";
 
     niri = {
       url = "github:sodiboo/niri-flake";
@@ -171,6 +172,7 @@
       system = "aarch64-darwin";
       specialArgs = {inherit username nixpkgs;};
       modules = [
+        ./hosts/h3xmac/overlays.nix
         ./hosts/h3xmac/configuration.nix
         ./modules/nixos/apps/base-packages.nix
         ./modules/nixos/security/local-ca-cert.nix
@@ -199,11 +201,11 @@
               "homebrew/homebrew-cask" = homebrew-cask;
             };
             trust = {
-	      taps = [
-		"sw33tLie/macshot"
-		"joallard/cf-keylayout"
-	      ];
-	    };
+              taps = [
+                "sw33tLie/macshot"
+                "joallard/cf-keylayout"
+              ];
+            };
             # Optional: Enable fully-declarative tap management
             #
             # With mutableTaps disabled, taps can no longer be added imperatively with `brew tap`.
