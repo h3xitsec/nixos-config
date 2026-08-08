@@ -252,7 +252,7 @@
       lockScreenShowDate = true;
       lockScreenShowProfileImage = true;
       lockScreenShowPasswordField = true;
-      enableFprint = false;
+      enableFprint = true;
       maxFprintTries = 15;
       lockScreenActiveMonitor = "all";
       lockScreenInactiveColor = "#000000";
