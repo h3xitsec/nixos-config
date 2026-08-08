@@ -22,14 +22,15 @@
     ]
     # Add linux-specific packages
     ++ pkgs.lib.optionals pkgs.stdenv.isLinux [
-      (pipx.overridePythonAttrs (old: {
-        disabledTests =
-          (old.disabledTests or [])
-          ++ [
-            "test_fix_package_name"
-            "test_parse_specifier_for_metadata"
-          ];
-      }))
+      # (pipx.overridePythonAttrs (old: {
+      #   disabledTests =
+      #     (old.disabledTests or [])
+      #     ++ [
+      #       "test_fix_package_name"
+      #       "test_parse_specifier_for_metadata"
+      #       "test_inject_single_package"
+      #     ];
+      # }))
       iotop
       powertop
       lm_sensors
