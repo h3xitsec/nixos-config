@@ -3,6 +3,6 @@
     enable = true;
     package = pkgs.ollama-cuda;
     host = "0.0.0.0";
-    models = "/mnt/data/ollama/models";
+    modelsDir = "/mnt/data/ollama/models";
   };
 }
