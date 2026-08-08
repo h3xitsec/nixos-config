@@ -22,15 +22,12 @@
     ]
     # Add linux-specific packages
     ++ pkgs.lib.optionals pkgs.stdenv.isLinux [
-      # (pipx.overridePythonAttrs (old: {
-      #   disabledTests =
-      #     (old.disabledTests or [])
-      #     ++ [
-      #       "test_fix_package_name"
-      #       "test_parse_specifier_for_metadata"
-      #       "test_inject_single_package"
-      #     ];
-      # }))
+      # pipx 1.14.0: pytest 9 fails collecting tests/test_inject.py (parametrize)
+      (pipx.overridePythonAttrs (old: {
+        disabledTestPaths = (old.disabledTestPaths or []) ++ [
+          "tests/test_inject.py"
+        ];
+      }))
       iotop
       powertop
       lm_sensors
