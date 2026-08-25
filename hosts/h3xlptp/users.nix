@@ -45,9 +45,9 @@ in {
       '';
 
       # Container-specific security settings
-      security.unprivilegedUsernsClone = true;
+      #security.unprivilegedUsernsClone = true;
       security.allowUserNamespaces = true;
-      boot.kernel.sysctl."kernel.unprivileged_userns_clone" = 1;
+      #boot.kernel.sysctl."kernel.unprivileged_userns_clone" = 1;
       boot.kernel.sysctl."kernel.yama.ptrace_scope" = 0;
       boot.kernelParams = ["systemd.unified_cgroup_hierarchy=1" "cgroup_no_v1=all"];
     }

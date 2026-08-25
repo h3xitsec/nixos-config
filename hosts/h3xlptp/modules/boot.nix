@@ -65,7 +65,7 @@
       options i915 enable_guc=3
     '';
 
-    blacklistedKernelModules = ["spd5118" "nouveau"];
+    blacklistedKernelModules = ["spd5118" "nouveau" "igen6_edac"];
     kernelPackages = pkgs.linuxPackages_latest;
   };
 }
