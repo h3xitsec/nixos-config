@@ -22,7 +22,8 @@
     nix-homebrew.inputs.brew-src.url = "github:Homebrew/brew/6.0.13";
 
     niri = {
-      url = "github:sodiboo/niri-flake";
+      url = "github:epireyn/niri-flake";
+      #url = "github:sodiboo/niri-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
