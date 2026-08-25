@@ -117,8 +117,45 @@
     HandleLidSwitch = "suspend";
   };
 
-  # Fingerprint reader
-  services.fprintd.enable = true;
+  # Fingerprint reader (Goodix 27c6:63ac — needs TOD driver)
+  services.fprintd = {
+    enable = true;
+    tod.enable = true;
+    tod.driver = pkgs.libfprint-2-tod1-goodix;
+  };
+
+  # Goodix: keep the device awake and disable USB persist (fprintd also tries this).
+  services.udev.extraRules = ''
+    ACTION=="add|change", SUBSYSTEM=="usb", ATTR{idVendor}=="27c6", ATTR{idProduct}=="63ac", TEST=="power/control", ATTR{power/control}="on", ATTR{power/autosuspend}="-1"
+    ACTION=="add|change", SUBSYSTEM=="usb", ATTR{idVendor}=="27c6", ATTR{idProduct}=="63ac", TEST=="power/persist", ATTR{power/persist}="0"
+  '';
+
+  # Locked sessions are "inactive" to polkit, so the stock fprintd policy
+  # (allow_active=yes, allow_inactive=no) denies ListEnrolledFingers/VerifyStart
+  # on the lock screen — especially right after resume. Allow verify for local
+  # users even when inactive so fingerprint unlock can work while locked.
+  security.polkit.extraConfig = ''
+    polkit.addRule(function (action, subject) {
+      if (action.id == "net.reactivated.fprint.device.verify" &&
+          subject.local && !subject.active) {
+        return polkit.Result.YES;
+      }
+    });
+  '';
+
+  # Stop fprintd before sleep (avoid stale USB claim) and again on resume
+  # (drop any race activation while the session is still settling). DMS then
+  # D-Bus-activates a fresh daemon on the next fingerprint attempt.
+  # See NixOS/nixpkgs#432276 and basecamp/omarchy#7229.
+  environment.etc."systemd/system-sleep/fprintd-reload" = {
+    source = pkgs.writeShellScript "fprintd-reload" ''
+      case "$1" in
+        pre|post)
+          ${pkgs.systemd}/bin/systemctl stop fprintd.service 2>/dev/null || true
+          ;;
+      esac
+    '';
+  };
 
   # Keyring
   services.gnome.gnome-keyring.enable = true;

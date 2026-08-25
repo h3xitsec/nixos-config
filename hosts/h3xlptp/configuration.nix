@@ -28,9 +28,4 @@
 
   # Console configuration
   console.useXkbConfig = true;
-
-  systemd.services.fprintd = {
-    wantedBy = ["multi-user.target"];
-    serviceConfig.Type = "simple";
-  };
 }
