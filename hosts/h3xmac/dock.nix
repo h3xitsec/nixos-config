@@ -3,7 +3,7 @@
     autohide = false;
     orientation = "bottom";
     tilesize = 36;
-    show-process-indicators = false;
+    show-process-indicators = true;
     largesize = 48;
     magnification = true;
     show-recents = false;
@@ -22,6 +22,7 @@
       "/Applications/Ghostty.app"
       "/Users/${username}/Applications/Home Manager Apps/Visual Studio Code.app"
       "/Users/${username}/Applications/Home Manager Apps/Cursor.app"
+      "/Applications/Unity Hub.app"
       "/Users/${username}/Applications/Home Manager Apps/Headlamp.app"
       "/Applications/BambuStudio.app"
       "/Applications/Caido.app"
