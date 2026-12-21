@@ -19,14 +19,17 @@
       python3Packages.pip
       gnumake
       cacert
+      pipx
     ]
     # Add linux-specific packages
     ++ pkgs.lib.optionals pkgs.stdenv.isLinux [
       # pipx 1.14.0: pytest 9 fails collecting tests/test_inject.py (parametrize)
       (pipx.overridePythonAttrs (old: {
-        disabledTestPaths = (old.disabledTestPaths or []) ++ [
-          "tests/test_inject.py"
-        ];
+        disabledTestPaths =
+          (old.disabledTestPaths or [])
+          ++ [
+            "tests/test_inject.py"
+          ];
       }))
       iotop
       powertop
