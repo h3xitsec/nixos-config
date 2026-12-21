@@ -16,13 +16,14 @@
     taps = [];
     brews = [
       #"container"
+      "databricks"
     ];
     casks = [
       "caido"
       "1password"
       #"logi-options+"
       "autodesk-fusion"
-      #"parsec"
+      "parsec"
       "bambu-studio"
       "github"
       "microsoft-office"
@@ -41,6 +42,12 @@
       "google-chrome"
       "qflipper"
       "protonvpn"
+      #"steam"
+      "opencode-desktop"
+      "azure-cli"
+      "grok-bot"
+      "deepseek-harness"
+      "codex"
     ];
   };
 }

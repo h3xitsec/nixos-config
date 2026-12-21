@@ -13,13 +13,16 @@
       url = "github:homebrew/homebrew-cask";
       flake = false;
     };
+    nix-plist-manager = {
+      url = "github:sushydev/nix-plist-manager";
+    };
+
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
 
     home-manager.url = "github:nix-community/home-manager/master";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
-    nix-homebrew.inputs.brew-src.url = "github:Homebrew/brew/6.0.13";
 
     niri = {
       url = "github:epireyn/niri-flake";
@@ -60,12 +63,17 @@
       url = "github:joallard/homebrew-cf-keylayout";
       flake = false;
     };
+    databricks-tap = {
+      url = "github:databricks/homebrew-tap";
+      flake = false;
+    };
   };
 
   outputs = inputs @ {
     self,
     nixpkgs,
     nix-homebrew,
+    nix-plist-manager,
     homebrew-cask,
     homebrew-core,
     darwin,
@@ -174,6 +182,8 @@
       system = "aarch64-darwin";
       specialArgs = {inherit username nixpkgs;};
       modules = [
+        nix-plist-manager.darwinModules.default
+        ./hosts/h3xmac/plist-manager.nix
         ./hosts/h3xmac/overlays.nix
         ./hosts/h3xmac/configuration.nix
         ./modules/nixos/apps/base-packages.nix
@@ -199,6 +209,7 @@
             taps = {
               "joallard/homebrew-cf-keylayout" = inputs.cf-keylayout-tap;
               "sw33tLie/homebrew-macshot" = inputs.macshot-tap;
+              "databricks/homebrew-tap" = inputs.databricks-tap;
               "homebrew/homebrew-core" = homebrew-core;
               "homebrew/homebrew-cask" = homebrew-cask;
             };
@@ -206,6 +217,7 @@
               taps = [
                 "sw33tLie/macshot"
                 "joallard/cf-keylayout"
+                "databricks/tap"
               ];
             };
             # Optional: Enable fully-declarative tap management
@@ -224,6 +236,7 @@
           home-manager = {
             useGlobalPkgs = true;
             extraSpecialArgs = {inherit username inputs;};
+            sharedModules = [nix-plist-manager.homeManagerModules.default];
             users.h3x.imports = [
               inputs.nixvim.homeModules.nixvim
               inputs.nix-index.homeModules.nix-index
@@ -238,7 +251,7 @@
               ./modules/home-manager/shell/common-session-variables.nix
               ./modules/home-manager/shell/nixvim.nix
               ./modules/home-manager/apps/headlamp.nix
-              ./modules/home-manager/apps/nixcord.nix
+              # ./modules/home-manager/apps/nixcord.nix
             ];
           };
         }
