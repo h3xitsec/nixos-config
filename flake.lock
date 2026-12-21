@@ -123,22 +123,6 @@
         "type": "github"
       }
     },
-    "cyberstrike-tap": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1769924147,
-        "narHash": "sha256-QYdlwQcV7RNs4eFKQB38wXlS6wLeATjOG3bsuBQhpBQ=",
-        "owner": "CyberStrikeus",
-        "repo": "homebrew-tap",
-        "rev": "4cecb07bacee1e5bddeaf29fe91eec067cf98e24",
-        "type": "github"
-      },
-      "original": {
-        "owner": "CyberStrikeus",
-        "repo": "homebrew-tap",
-        "type": "github"
-      }
-    },
     "dank-qml-common": {
       "flake": false,
       "locked": {
@@ -825,7 +809,6 @@
       "inputs": {
         "alejandra": "alejandra",
         "cf-keylayout-tap": "cf-keylayout-tap",
-        "cyberstrike-tap": "cyberstrike-tap",
         "dankMaterialShell": "dankMaterialShell",
         "darwin": "darwin",
         "databricks-tap": "databricks-tap",

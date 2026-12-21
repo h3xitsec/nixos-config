@@ -247,6 +247,7 @@
               ./modules/home-manager/shell/starship.nix
               ./modules/home-manager/shell/git.nix
               ./modules/home-manager/shell/zsh.nix
+              ./modules/home-manager/shell/npm.nix
               ./modules/home-manager/de/wallpapers.nix
               ./modules/home-manager/shell/common-session-variables.nix
               ./modules/home-manager/shell/nixvim.nix

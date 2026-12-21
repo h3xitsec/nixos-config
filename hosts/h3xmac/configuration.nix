@@ -10,7 +10,6 @@
   environment.systemPackages = with pkgs; [
     mas
     uv
-    nodejs
   ];
   environment.variables = {
     HOMEBREW_DEVELOPER = "1";
