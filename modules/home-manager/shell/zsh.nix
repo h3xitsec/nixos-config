@@ -39,6 +39,7 @@
       bindkey  "^[[F"   end-of-line
       bindkey  "^[[3~"  delete-char
       unsetopt BEEP
+      [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
     '';
   };
 }

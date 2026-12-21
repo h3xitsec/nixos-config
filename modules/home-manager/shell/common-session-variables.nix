@@ -12,5 +12,6 @@
   home.sessionPath = [
     "$HOME/.local/share/go/bin"
     "$HOME/.pdtm/go/bin"
+    "$HOME/.local/bin"
   ];
 }
