@@ -38,8 +38,9 @@
       # Disable dirty tree warnings
       warn-dirty = false;
 
-      # Build sandboxing for security and reproducibility
-      sandbox = true;
+      # Darwin sandbox cannot see /nix/var/nix/profiles, which breaks Nix's
+      # own flake tests when nixVersions.stable is built from source.
+      sandbox = !pkgs.stdenv.isDarwin;
     };
 
     # Use stable nix package
