@@ -1,12 +1,5 @@
 {username, ...}: {
   system.defaults.dock = {
-    autohide = false;
-    orientation = "bottom";
-    tilesize = 36;
-    show-process-indicators = true;
-    largesize = 48;
-    magnification = true;
-    show-recents = false;
     persistent-apps = [
       "/System/Applications/System Settings.app"
       "/System/Cryptexes/App/System/Applications/Safari.app"
